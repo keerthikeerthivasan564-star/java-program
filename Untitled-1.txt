@@ -1,0 +1,26 @@
+backend/
+    app.py
+    detector.py
+    database.py
+
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return jsonify({
+        "message": "Mini SIEM Backend is Running!",
+        "status": "success"
+    })
+
+@app.route("/api/status")
+def status():
+    return jsonify({
+        "project": "Mini SIEM",
+        "backend": "Online",
+        "version": "1.0"
+    })
+
+if __name__ == "__main__":
+    app.run(debug=True)
